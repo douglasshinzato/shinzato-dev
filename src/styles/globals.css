@@ -1,19 +1,22 @@
 @import "tailwindcss";
 @import "@fontsource-variable/geist";
 
-/* Tema do preset b1YmqvjO4 do shadcn/ui (base neutral, cor blue, fonte Geist), no modo escuro */
+/*
+ * Tema do preset b1YmqvjO4 do shadcn/ui (cor blue, fonte Geist), no modo escuro.
+ * No lugar do preto do preset, os cinzas são mais claros e puxam para o azul do tema.
+ */
 @theme {
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --color-background: oklch(0.145 0 0);
+  --color-background: oklch(0.21 0.012 264);
   --color-foreground: oklch(0.985 0 0);
-  --color-card: oklch(0.205 0 0);
-  --color-primary: oklch(0.424 0.199 265.638);
+  --color-card: oklch(0.255 0.014 264);
+  --color-primary: oklch(0.488 0.243 264.376);
   --color-primary-foreground: oklch(0.97 0.014 254.604);
-  --color-muted: oklch(0.269 0 0);
-  --color-muted-foreground: oklch(0.708 0 0);
+  --color-muted: oklch(0.305 0.016 264);
+  --color-muted-foreground: oklch(0.73 0.015 264);
   --color-border: oklch(1 0 0 / 10%);
-  --color-ring: oklch(0.556 0 0);
+  --color-ring: oklch(0.623 0.214 259.815);
   /* Azul claro do preset (chart-1), para textos: o primary é escuro demais sobre o fundo */
   --color-highlight: oklch(0.809 0.105 251.813);
 
