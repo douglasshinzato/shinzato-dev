@@ -1,14 +1,25 @@
 @import "tailwindcss";
+@import "@fontsource-variable/geist";
 
+/* Tema do preset b1YmqvjO4 do shadcn/ui (base neutral, cor blue, fonte Geist), no modo escuro */
 @theme {
-  --color-background: hsl(240 10% 3.9%);
-  --color-foreground: hsl(0 0% 98%);
-  --color-primary: hsl(0 0% 98%);
-  --color-primary-foreground: hsl(240 5.9% 10%);
-  --color-muted: hsl(240 3.7% 15.9%);
-  --color-muted-foreground: hsl(240 5% 64.9%);
-  --color-border: hsl(240 3.7% 15.9%);
-  --color-ring: hsl(240 4.9% 83.9%);
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: oklch(0.145 0 0);
+  --color-foreground: oklch(0.985 0 0);
+  --color-card: oklch(0.205 0 0);
+  --color-primary: oklch(0.424 0.199 265.638);
+  --color-primary-foreground: oklch(0.97 0.014 254.604);
+  --color-muted: oklch(0.269 0 0);
+  --color-muted-foreground: oklch(0.708 0 0);
+  --color-border: oklch(1 0 0 / 10%);
+  --color-ring: oklch(0.556 0 0);
+  /* Azul claro do preset (chart-1), para textos: o primary é escuro demais sobre o fundo */
+  --color-highlight: oklch(0.809 0.105 251.813);
+
+  --radius-md: 0.5rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.875rem;
 }
 
 @layer base {
@@ -50,7 +61,7 @@
     @apply text-foreground font-semibold;
   }
   .prose a {
-    @apply text-foreground underline underline-offset-4;
+    @apply text-highlight underline underline-offset-4;
   }
   .prose img {
     @apply my-8 max-h-[640px] w-auto rounded-xl border;
