@@ -22,7 +22,7 @@ const isCurrent = (href: string) => `${Astro.url.pathname}/`.startsWith(`${href}
           <a
             href={href}
             aria-current={isCurrent(href) ? "true" : undefined}
-            class="hover:bg-muted aria-[current]:text-highlight text-muted-foreground rounded-md px-1.5 py-2 text-sm font-medium transition-colors md:px-4 md:text-base"
+            class="hover:bg-muted aria-[current]:text-foreground text-muted-foreground rounded-md px-1.5 py-2 text-sm font-medium transition-colors md:px-4 md:text-base"
           >
             {label}
           </a>
