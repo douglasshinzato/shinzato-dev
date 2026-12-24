@@ -6,9 +6,14 @@ import Header from "@/components/Header.astro"
 interface Props {
   title: string
   description: string
+  image?: { src: string; alt: string } // imagem de compartilhamento, com 1200x630
 }
 
-const { title, description } = Astro.props
+const {
+  title,
+  description,
+  image = { src: "/og.png", alt: "Douglas Shinzato, desenvolvimento full stack" },
+} = Astro.props
 const canonical = new URL(Astro.url.pathname, Astro.site)
 ---
 
@@ -27,6 +32,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image.src, Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={image.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>

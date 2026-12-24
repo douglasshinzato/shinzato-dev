@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets"
+import { getImage, Image } from "astro:assets"
 import { render } from "astro:content"
 import ButtonLink from "@/components/ButtonLink.astro"
 import Icon from "@/components/Icon.astro"
@@ -15,9 +15,21 @@ export async function getStaticPaths() {
 const { project } = Astro.props
 const { title, summary, stack, repo, cover, coverAlt } = project.data
 const { Content } = await render(project)
+const shareImage = await getImage({
+  src: cover,
+  width: 1200,
+  height: 630,
+  fit: "cover",
+  position: "top",
+  format: "png",
+})
 ---
 
-<Layout title={`${title} | Douglas Shinzato`} description={summary}>
+<Layout
+  title={`${title} | Douglas Shinzato`}
+  description={summary}
+  image={{ src: shareImage.src, alt: coverAlt }}
+>
   <article>
     <header class="mt-10 flex max-w-3xl flex-col items-start gap-6">
       <a href="/projects" class="text-muted-foreground hover:text-foreground text-sm">
