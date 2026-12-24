@@ -1,6 +1,6 @@
 ---
 title: Price Tagger
-summary: Sistema de pedidos de etiquetas de preço que substituiu o papel e a caneta na loja onde trabalho. Uma equipe de 5 pessoas o usa todos os dias.
+summary: Sistema de pedidos de etiquetas de preço que substituiu o papel e a caneta na Saiko Pesca, loja onde trabalho. Uma equipe de 5 pessoas o usa todos os dias.
 status: Em produção
 order: 1
 stack: [TypeScript, Next.js, React, Supabase, Tailwind CSS, Zod]

@@ -1,6 +1,6 @@
 ---
 title: Saiko System
-summary: Aplicativo web para uma loja física consultar preços pela câmera do celular, manter o catálogo e pedir e imprimir etiquetas.
+summary: Aplicativo web para a Saiko Pesca consultar preços pela câmera do celular, manter o catálogo e pedir e imprimir etiquetas.
 status: Em desenvolvimento
 order: 2
 stack: [TypeScript, React, Vite, Tailwind CSS, Fastify, Prisma, PostgreSQL, Zod]
@@ -11,7 +11,7 @@ coverAlt: Tela de pedidos de etiquetas, com três pedidos pendentes e os botões
 
 ## O problema
 
-No balcão da loja, descobrir o preço de um produto depende de consulta manual, anotações e mensagens internas. Os pedidos de etiqueta de preço seguem um caminho separado.
+No balcão da Saiko Pesca, descobrir o preço de um produto depende de consulta manual, anotações e mensagens internas. Os pedidos de etiqueta de preço seguem um caminho separado.
 
 ## A solução
 
