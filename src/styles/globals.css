@@ -1,37 +1,64 @@
 @import "tailwindcss";
-@config "../../tailwind.config.mjs";
 
-@layer base {
-  :root {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
-
-    --radius: 0.5rem;
-  }
+@theme {
+  --color-background: hsl(240 10% 3.9%);
+  --color-foreground: hsl(0 0% 98%);
+  --color-primary: hsl(0 0% 98%);
+  --color-primary-foreground: hsl(240 5.9% 10%);
+  --color-muted: hsl(240 3.7% 15.9%);
+  --color-muted-foreground: hsl(240 5% 64.9%);
+  --color-border: hsl(240 3.7% 15.9%);
+  --color-ring: hsl(240 4.9% 83.9%);
 }
 
 @layer base {
   * {
     @apply border-border;
   }
+  html {
+    color-scheme: dark;
+  }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground flex min-h-screen flex-col;
+  }
+  :focus-visible {
+    @apply outline-ring outline-2 outline-offset-2;
+  }
+}
+
+/* Largura e margens laterais comuns ao menu, ao conteúdo e ao rodapé */
+@utility page {
+  @apply mx-auto w-full max-w-[1400px] px-4 md:px-20;
+}
+
+/* Texto que vem do Markdown dos projetos */
+@layer components {
+  .prose {
+    @apply text-muted-foreground max-w-3xl leading-7;
+  }
+  .prose h2 {
+    @apply text-foreground mt-12 mb-4 text-2xl font-semibold tracking-tight;
+  }
+  .prose p,
+  .prose ul {
+    @apply my-4;
+  }
+  .prose ul {
+    @apply list-disc space-y-2 pl-6;
+  }
+  .prose strong {
+    @apply text-foreground font-semibold;
+  }
+  .prose a {
+    @apply text-foreground underline underline-offset-4;
+  }
+  .prose img {
+    @apply my-8 max-h-[640px] w-auto rounded-xl border;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
   }
 }

@@ -1,0 +1,40 @@
+---
+import Icon from "@/components/Icon.astro"
+
+const links = [
+  { href: "/about", label: "Sobre" },
+  { href: "/projects", label: "Projetos" },
+  { href: "/contact", label: "Contato" },
+]
+
+// A página de um projeto (/projects/...) também marca "Projetos" no menu
+const isCurrent = (href: string) => `${Astro.url.pathname}/`.startsWith(`${href}/`)
+---
+
+<header class="border-b">
+  <div class="page flex min-h-14 flex-wrap items-center justify-between gap-x-4">
+    <a href="/" class="py-2 text-lg font-bold md:text-xl">
+      shinzato.<span class="text-muted-foreground">dev</span>
+    </a>
+    <nav aria-label="Principal" class="-mr-2 flex md:mr-0 md:gap-2">
+      {
+        links.map(({ href, label }) => (
+          <a
+            href={href}
+            aria-current={isCurrent(href) ? "true" : undefined}
+            class="hover:bg-muted aria-[current]:text-foreground text-muted-foreground rounded-md px-1.5 py-2 text-sm font-medium transition-colors md:px-4 md:text-base"
+          >
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+    <a
+      href="https://github.com/douglasshinzato"
+      class="bg-muted hover:bg-muted/80 hidden h-9 items-center gap-2 rounded-md border px-4 text-sm font-medium transition-colors md:inline-flex"
+    >
+      <Icon name="github" />
+      GitHub
+    </a>
+  </div>
+</header>
