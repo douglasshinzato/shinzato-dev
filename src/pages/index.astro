@@ -1,11 +1,48 @@
 ---
+import ButtonLink from "@/components/ButtonLink.astro"
+import ProjectList from "@/components/ProjectList.astro"
+import StackList from "@/components/StackList.astro"
 import Layout from "@/layouts/Layout.astro"
-import "@/styles/globals.css"
-import { Hero } from "@/components/Hero"
-import { Techs } from "@/components/Techs"
+
+const techs = [
+  "TypeScript",
+  "React",
+  "Next.js",
+  "Astro",
+  "Tailwind CSS",
+  "Node.js",
+  "Fastify",
+  "Prisma",
+  "PostgreSQL",
+  "Supabase",
+]
 ---
 
-<Layout title="shinzato.dev">
-  <Hero />
-  <Techs />
+<Layout
+  title="Douglas Shinzato | Desenvolvimento full stack"
+  description="Portfólio de Douglas Shinzato: aplicações web com TypeScript, React, Node.js e PostgreSQL."
+>
+  <section class="my-20 md:my-28">
+    <h1 class="max-w-3xl text-4xl font-bold tracking-tight lg:text-5xl">
+      Olá! Eu sou Douglas e trabalho com desenvolvimento full stack
+    </h1>
+    <p class="text-muted-foreground my-8 max-w-xl text-lg">
+      Crio aplicações web completas, da interface ao banco de dados, para resolver problemas do dia
+      a dia.
+    </p>
+    <div class="flex gap-2">
+      <ButtonLink href="/projects">Projetos</ButtonLink>
+      <ButtonLink href="/contact" variant="outline">Contato</ButtonLink>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="mb-8 border-b pb-2 text-3xl font-semibold tracking-tight">Projetos</h2>
+    <ProjectList heading="h3" />
+  </section>
+
+  <section class="mt-20">
+    <h2 class="mb-8 border-b pb-2 text-3xl font-semibold tracking-tight">Tecnologias</h2>
+    <StackList items={techs} />
+  </section>
 </Layout>

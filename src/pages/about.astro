@@ -1,9 +1,23 @@
 ---
+import PageTitle from "@/components/PageTitle.astro"
 import Layout from "@/layouts/Layout.astro"
-import "@/styles/globals.css"
-import { AboutMe } from "@/components/AboutMe"
 ---
 
-<Layout title="Sobre mim">
-  <AboutMe />
+<Layout
+  title="Sobre | Douglas Shinzato"
+  description="Conheça Douglas Shinzato, que trabalha com desenvolvimento full stack."
+>
+  <PageTitle>Sobre mim</PageTitle>
+  <div class="prose">
+    <p>
+      Trabalho com desenvolvimento full stack, principalmente com TypeScript, React e Node.js. Gosto
+      de partir de um problema real e cuidar da solução inteira: a interface, a API, o banco de
+      dados e a publicação.
+    </p>
+    <p>
+      Foi assim que surgiram o <a href="/projects/price-tagger">Price Tagger</a> e o
+      <a href="/projects/saiko-system">Saiko System</a>, criados a partir da rotina da loja onde
+      trabalho.
+    </p>
+  </div>
 </Layout>
