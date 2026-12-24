@@ -8,7 +8,7 @@ import { contacts } from "@/lib/contacts"
 
 <Layout
   title="Contato | Douglas Shinzato"
-  description="Fale com Douglas Shinzato por e-mail, WhatsApp ou LinkedIn."
+  description="Fale com Douglas Shinzato por e-mail, WhatsApp, LinkedIn ou GitHub."
 >
   <PageTitle>Entre em contato</PageTitle>
   <div class="mx-auto flex max-w-xl flex-col gap-4 rounded-lg border p-6">
@@ -16,14 +16,12 @@ import { contacts } from "@/lib/contacts"
       Tem alguma ideia ou uma vaga em aberto? Entre em contato, vou gostar de conversar.
     </p>
     {
-      contacts
-        .filter(({ icon }) => icon !== "github")
-        .map(({ icon, label, href }, index) => (
-          <ButtonLink href={href} variant={index === 0 ? "primary" : "outline"}>
-            <Icon name={icon} />
-            {label}
-          </ButtonLink>
-        ))
+      contacts.map(({ icon, label, href }, index) => (
+        <ButtonLink href={href} variant={index === 0 ? "primary" : "outline"}>
+          <Icon name={icon} />
+          {label}
+        </ButtonLink>
+      ))
     }
   </div>
 </Layout>

@@ -9,6 +9,7 @@ const projects = defineCollection({
     z.object({
       title: z.string(),
       summary: z.string(),
+      status: z.enum(["Em produção", "Em desenvolvimento"]),
       order: z.number(), // posição na lista, do menor para o maior
       stack: z.array(z.string()),
       repo: z.url(),

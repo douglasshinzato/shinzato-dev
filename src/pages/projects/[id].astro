@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props
-const { title, summary, stack, repo, cover, coverAlt } = project.data
+const { title, summary, status, stack, repo, cover, coverAlt } = project.data
 const { Content } = await render(project)
 const shareImage = await getImage({
   src: cover,
@@ -35,7 +35,10 @@ const shareImage = await getImage({
       <a href="/projects" class="text-muted-foreground hover:text-foreground text-sm">
         ← Todos os projetos
       </a>
-      <h1 class="text-4xl font-bold tracking-tight">{title}</h1>
+      <div>
+        <p class="text-muted-foreground mb-2 text-sm">{status}</p>
+        <h1 class="text-4xl font-bold tracking-tight">{title}</h1>
+      </div>
       <p class="text-muted-foreground text-lg">{summary}</p>
       <StackList items={stack} />
       <ButtonLink href={repo} variant="outline">
