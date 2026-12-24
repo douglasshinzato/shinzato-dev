@@ -1,7 +1,8 @@
 ---
 title: Saiko System
 summary: Aplicativo web para uma loja física consultar preços pela câmera do celular, manter o catálogo e pedir e imprimir etiquetas.
-order: 1
+status: Em desenvolvimento
+order: 2
 stack: [TypeScript, React, Vite, Tailwind CSS, Fastify, Prisma, PostgreSQL, Zod]
 repo: https://github.com/douglasshinzato/saiko-system
 cover: ./pedidos.png
@@ -10,11 +11,11 @@ coverAlt: Tela de pedidos de etiquetas, com três pedidos pendentes e os botões
 
 ## O problema
 
-No balcão da loja, descobrir o preço de um produto dependia de consulta manual, anotações e mensagens internas. Os pedidos de etiqueta de preço seguiam um caminho separado.
+No balcão da loja, descobrir o preço de um produto depende de consulta manual, anotações e mensagens internas. Os pedidos de etiqueta de preço seguem um caminho separado.
 
 ## A solução
 
-Com o Saiko System, a equipe lê o código de barras pela câmera do celular e vê o preço, a descrição e as variações do produto. Quando a câmera não ajuda, dá para digitar o código.
+Estou desenvolvendo o Saiko System para que os vendedores leiam o código de barras pela câmera do celular e vejam o preço, a descrição e as variações do produto. Quando a câmera não ajuda, dá para digitar o código.
 
 ![Tela do scanner no celular, com o preço de uma mochila e o botão para pedir etiqueta](./scanner.png)
 
@@ -37,8 +38,8 @@ O projeto tem testes da API com um PostgreSQL de verdade, testes das telas e um 
 
 Também mantenho um [registro dos problemas resolvidos](https://github.com/douglasshinzato/saiko-system/blob/main/bugs-resolvidos.md), com sintoma, causa e solução de cada um.
 
-## De onde veio
+## Situação atual
 
-Os pedidos de etiquetas começaram em outro projeto, o [Price Tagger](/projects/price-tagger). O Saiko System incorporou essa parte e a ligou ao catálogo.
+O projeto está em desenvolvimento. Hoje a loja faz os pedidos de etiquetas no [Price Tagger](/projects/price-tagger). O Saiko System já tem essa parte, ligada ao catálogo.
 
 *As imagens usam dados fictícios.*

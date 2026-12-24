@@ -24,6 +24,7 @@ npm run preview  # abre o site gerado
 ---
 title: Meu Projeto
 summary: O que ele faz, em uma frase.
+status: Em desenvolvimento # ou Em produção
 order: 3
 stack: [TypeScript, React]
 repo: https://github.com/douglasshinzato/meu-projeto
