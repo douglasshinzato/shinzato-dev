@@ -1,22 +1,19 @@
 @import "tailwindcss";
 @import "@fontsource-variable/geist";
 
-/*
- * Tema Zinc do shadcn/ui no modo escuro, com a fonte e os cantos do preset b1YmqvjO4.
- * O fundo usa o tom dos cards do Zinc, porque o fundo padrão é quase preto; os outros cinzas sobem junto.
- */
+/* Tema Zinc do shadcn/ui no modo escuro, com a fonte e os cantos do preset b1YmqvjO4 */
 @theme {
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --color-background: oklch(0.21 0.006 285.885);
+  --color-background: oklch(0.141 0.005 285.823);
   --color-foreground: oklch(0.985 0 0);
-  --color-card: oklch(0.242 0.006 285.96);
+  --color-card: oklch(0.21 0.006 285.885);
   --color-primary: oklch(0.92 0.004 286.32);
   --color-primary-foreground: oklch(0.21 0.006 285.885);
-  --color-muted: oklch(0.294 0.007 286.033);
-  --color-muted-foreground: oklch(0.72 0.015 286.067);
+  --color-muted: oklch(0.274 0.006 286.033);
+  --color-muted-foreground: oklch(0.705 0.015 286.067);
   --color-border: oklch(1 0 0 / 10%);
-  --color-ring: oklch(0.705 0.015 286.067);
+  --color-ring: oklch(0.552 0.016 285.938);
 
   --radius-md: 0.5rem;
   --radius-lg: 0.625rem;
