@@ -2,21 +2,21 @@
 @import "@fontsource-variable/geist";
 
 /*
- * Tema do preset b1YmqvjO4 do shadcn/ui (base neutral, fonte Geist), no modo escuro e sem o azul.
- * No lugar do preto do preset, os cinzas são mais claros.
+ * Tema Zinc do shadcn/ui no modo escuro, com a fonte e os cantos do preset b1YmqvjO4.
+ * O fundo usa o tom dos cards do Zinc, porque o fundo padrão é quase preto; os outros cinzas sobem junto.
  */
 @theme {
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --color-background: oklch(0.205 0 0);
+  --color-background: oklch(0.21 0.006 285.885);
   --color-foreground: oklch(0.985 0 0);
-  --color-card: oklch(0.25 0 0);
-  --color-primary: oklch(0.922 0 0);
-  --color-primary-foreground: oklch(0.205 0 0);
-  --color-muted: oklch(0.3 0 0);
-  --color-muted-foreground: oklch(0.73 0 0);
+  --color-card: oklch(0.242 0.006 285.96);
+  --color-primary: oklch(0.92 0.004 286.32);
+  --color-primary-foreground: oklch(0.21 0.006 285.885);
+  --color-muted: oklch(0.294 0.007 286.033);
+  --color-muted-foreground: oklch(0.72 0.015 286.067);
   --color-border: oklch(1 0 0 / 10%);
-  --color-ring: oklch(0.708 0 0);
+  --color-ring: oklch(0.705 0.015 286.067);
 
   --radius-md: 0.5rem;
   --radius-lg: 0.625rem;
