@@ -1,54 +1,54 @@
-# Astro Starter Kit: Basics
+# shinzato.dev
 
-```sh
-npm create astro@latest -- --template basics
+Portfólio de Douglas Shinzato, publicado em [shinzato-dev.vercel.app](https://shinzato-dev.vercel.app).
+
+Site estático feito com [Astro](https://astro.build), TypeScript e Tailwind CSS. As páginas não enviam JavaScript ao navegador.
+
+## Como executar
+
+Requer Node.js 22.23.4 ou superior.
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # confere os tipos e gera o site em dist/
+npm run preview  # abre o site gerado
 ```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+## Como adicionar um projeto
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+1. Crie uma pasta em `src/content/projects`. O nome dela vira o endereço: `meu-projeto` fica em `/projects/meu-projeto`.
+2. Coloque as imagens na pasta e crie um `index.md`:
 
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
+```md
+---
+title: Meu Projeto
+summary: O que ele faz, em uma frase.
+order: 3
+stack: [TypeScript, React]
+repo: https://github.com/douglasshinzato/meu-projeto
+cover: ./capa.png
+coverAlt: Descrição da imagem de capa
+---
 
-## 🚀 Project Structure
+## O problema
+```
 
-Inside of your Astro project, you'll see the following folders and files:
+O projeto aparece no início e na lista, na posição definida em `order`. A capa também vira a imagem de compartilhamento da página, então use uma com pelo menos 1200 x 630 pixels.
+
+## Estrutura
 
 ```text
-/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── components/
-│   │   └── Card.astro
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
+public/            # ícone e imagem de compartilhamento padrão
+src/
+├── components/    # partes das páginas
+├── content/       # projetos, em Markdown
+├── layouts/       # HTML comum e metadados
+├── lib/           # contatos e consulta dos projetos
+├── pages/         # rotas
+└── styles/        # tema e estilos globais
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Publicação
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+A Vercel publica a `main` a cada push e cria uma prévia para cada pull request. Ao mudar de domínio, atualize `site` em `astro.config.mjs`: os endereços do sitemap e do compartilhamento saem dali.
