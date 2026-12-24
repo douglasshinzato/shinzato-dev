@@ -1,6 +1,6 @@
 # shinzato.dev
 
-Portfólio de Douglas Shinzato, publicado em [shinzato-dev.vercel.app](https://shinzato-dev.vercel.app).
+Portfólio de Douglas Shinzato, publicado em [shinzato.dev](https://shinzato.dev).
 
 Site estático feito com [Astro](https://astro.build), TypeScript e Tailwind CSS. As páginas não enviam JavaScript ao navegador.
 
