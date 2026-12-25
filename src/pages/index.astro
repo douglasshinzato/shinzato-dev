@@ -1,6 +1,6 @@
 ---
 import ButtonLink from "@/components/ButtonLink.astro"
-import ProjectList from "@/components/ProjectList.astro"
+import ProjectLinks from "@/components/ProjectLinks.astro"
 import StackList from "@/components/StackList.astro"
 import Layout from "@/layouts/Layout.astro"
 
@@ -24,7 +24,7 @@ const techs = [
   description="Portfólio de Douglas Shinzato, desenvolvedor full stack com foco em back-end: TypeScript, Node.js, React e PostgreSQL."
 >
   <section class="my-20 md:my-28">
-    <h1 class="max-w-3xl text-4xl font-bold tracking-tight lg:text-5xl">
+    <h1 class="max-w-3xl text-4xl leading-[1.08] font-semibold tracking-[-0.04em] text-balance lg:text-5xl lg:leading-[1.08]">
       Olá! Eu sou Douglas, desenvolvedor full stack com foco em back-end
     </h1>
     <p class="text-muted-foreground my-8 max-w-xl text-lg">
@@ -38,12 +38,12 @@ const techs = [
   </section>
 
   <section>
-    <h2 class="mb-8 border-b pb-2 text-3xl font-semibold tracking-tight">Projetos</h2>
-    <ProjectList heading="h3" />
+    <h2 class="mb-8 border-b pb-2 text-2xl font-semibold tracking-tight">Projetos</h2>
+    <ProjectLinks />
   </section>
 
   <section class="mt-20">
-    <h2 class="mb-8 border-b pb-2 text-3xl font-semibold tracking-tight">Tecnologias</h2>
+    <h2 class="mb-8 border-b pb-2 text-2xl font-semibold tracking-tight">Tecnologias</h2>
     <StackList items={techs} />
   </section>
 </Layout>

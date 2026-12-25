@@ -1,5 +1,6 @@
 ---
 import "@/styles/globals.css"
+import geist from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url"
 import Footer from "@/components/Footer.astro"
 import Header from "@/components/Header.astro"
 
@@ -25,6 +26,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="preload" href={geist} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="shinzato.dev" />
