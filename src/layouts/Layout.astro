@@ -3,6 +3,7 @@ import "@/styles/globals.css"
 import geist from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url"
 import Footer from "@/components/Footer.astro"
 import Header from "@/components/Header.astro"
+import { getLang, localizePath, texts } from "@/i18n"
 
 interface Props {
   title: string
@@ -10,27 +11,31 @@ interface Props {
   image?: { src: string; alt: string } // imagem de compartilhamento, com 1200x630
 }
 
-const {
-  title,
-  description,
-  image = { src: "/og.png", alt: "Douglas Shinzato, desenvolvimento full stack" },
-} = Astro.props
+const lang = getLang(Astro.url)
+const t = texts[lang]
+const { title, description, image = t.ogImage } = Astro.props
 const canonical = new URL(Astro.url.pathname, Astro.site)
+const ptUrl = new URL(localizePath(Astro.url.pathname, "pt"), Astro.site)
+const enUrl = new URL(localizePath(Astro.url.pathname, "en").replace(/\/?$/, "/"), Astro.site)
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={t.locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={texts.pt.locale} href={ptUrl} />
+    <link rel="alternate" hreflang={texts.en.locale} href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={ptUrl} />
     <link rel="preload" href={geist} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="shinzato.dev" />
-    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale" content={lang === "pt" ? "pt_BR" : "en_US"} />
+    <meta property="og:locale:alternate" content={lang === "pt" ? "en_US" : "pt_BR"} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

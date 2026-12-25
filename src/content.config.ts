@@ -18,4 +18,17 @@ const projects = defineCollection({
     }),
 })
 
-export const collections = { projects }
+// A tradução (en.md) só tem os textos: status, tecnologias, link e capa vêm do index.md
+const projectsEn = defineCollection({
+  loader: glob({
+    pattern: "*/en.md",
+    base: "./src/content/projects",
+    generateId: ({ entry }) => entry.split("/")[0],
+  }),
+  schema: z.object({
+    summary: z.string(),
+    coverAlt: z.string(),
+  }),
+})
+
+export const collections = { projects, projectsEn }

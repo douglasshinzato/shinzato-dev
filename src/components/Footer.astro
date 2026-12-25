@@ -1,6 +1,9 @@
 ---
 import Icon from "@/components/Icon.astro"
+import { getLang, texts } from "@/i18n"
 import { contacts } from "@/lib/contacts"
+
+const t = texts[getLang(Astro.url)]
 ---
 
 <footer class="page mt-auto flex flex-col items-center gap-8 pt-20 pb-6">
@@ -10,7 +13,7 @@ import { contacts } from "@/lib/contacts"
         <li>
           <a
             href={href}
-            aria-label={label}
+            aria-label={icon === "email" ? t.email : label}
             class="hover:bg-muted flex size-9 items-center justify-center rounded-md border transition-colors"
           >
             <Icon name={icon} />

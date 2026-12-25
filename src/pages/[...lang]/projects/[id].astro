@@ -4,17 +4,27 @@ import { render } from "astro:content"
 import ButtonLink from "@/components/ButtonLink.astro"
 import Icon from "@/components/Icon.astro"
 import StackList from "@/components/StackList.astro"
+import { langPaths, localizePath, texts } from "@/i18n"
 import Layout from "@/layouts/Layout.astro"
 import { getProjects } from "@/lib/projects"
 
 export async function getStaticPaths() {
-  const projects = await getProjects()
-  return projects.map((project) => ({ params: { id: project.id }, props: { project } }))
+  const paths = await Promise.all(
+    langPaths.map(async ({ params, props }) => {
+      const projects = await getProjects(props.lang)
+      return projects.map((project) => ({
+        params: { ...params, id: project.id },
+        props: { ...props, project },
+      }))
+    }),
+  )
+  return paths.flat()
 }
 
-const { project } = Astro.props
+const { lang, project } = Astro.props
+const t = texts[lang]
 const { title, summary, status, stack, repo, cover, coverAlt } = project.data
-const { Content } = await render(project)
+const { Content } = await render(project.entry)
 const shareImage = await getImage({
   src: cover,
   width: 1200,
@@ -32,18 +42,18 @@ const shareImage = await getImage({
 >
   <article>
     <header class="mt-10 flex max-w-3xl flex-col items-start gap-6">
-      <a href="/projects" class="text-muted-foreground hover:text-foreground text-sm">
-        ← Todos os projetos
+      <a href={localizePath("/projects", lang)} class="text-muted-foreground hover:text-foreground text-sm">
+        ← {t.projects.all}
       </a>
       <div>
-        <p class="text-muted-foreground mb-2 text-sm">{status}</p>
+        <p class="text-muted-foreground mb-2 text-sm">{t.status[status]}</p>
         <h1 class="text-4xl font-semibold tracking-[-0.04em]">{title}</h1>
       </div>
       <p class="text-muted-foreground text-lg">{summary}</p>
       <StackList items={stack} />
       <ButtonLink href={repo} variant="outline">
         <Icon name="github" />
-        Ver código
+        {t.projects.code}
       </ButtonLink>
     </header>
     <Image
