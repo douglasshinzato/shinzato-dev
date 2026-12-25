@@ -1,40 +1,63 @@
 ---
 import Icon from "@/components/Icon.astro"
+import { getLang, localizePath, texts } from "@/i18n"
+
+const lang = getLang(Astro.url)
+const { nav } = texts[lang]
 
 const links = [
-  { href: "/about", label: "Sobre" },
-  { href: "/projects", label: "Projetos" },
-  { href: "/contact", label: "Contato" },
+  { href: localizePath("/about", lang), label: nav.about },
+  { href: localizePath("/projects", lang), label: nav.projects },
+  { href: localizePath("/contact", lang), label: nav.contact },
 ]
 
-// A página de um projeto (/projects/...) também marca "Projetos" no menu
+// O botão de idioma leva à mesma página no outro idioma
+const other =
+  lang === "pt"
+    ? ({ lang: "en", code: "EN", name: "English" } as const)
+    : ({ lang: "pt", code: "PT", name: "Português" } as const)
+const currentPath = Astro.url.pathname.replace(/\/$/, "")
+const otherHref = localizePath(currentPath, other.lang)
+
+// A página de um projeto (/projects/...) também marca o item da lista no menu
 const isCurrent = (href: string) => `${Astro.url.pathname}/`.startsWith(`${href}/`)
 ---
 
 <header class="border-b">
-  <div class="page flex min-h-14 flex-wrap items-center justify-between gap-x-4">
-    <a href="/" class="py-2 text-lg font-bold md:text-xl">
+  <div class="page flex min-h-14 flex-wrap items-center justify-between gap-x-1 md:gap-x-4">
+    <a href={localizePath("/", lang)} class="py-2 text-lg font-bold md:text-xl">
       shinzato.<span class="text-muted-foreground">dev</span>
     </a>
-    <nav aria-label="Principal" class="-mr-2 flex md:mr-0 md:gap-2">
+    <nav aria-label={nav.label} class="-ml-1 flex max-[359px]:order-last max-[359px]:w-full md:ml-0 md:gap-2">
       {
         links.map(({ href, label }) => (
           <a
             href={href}
             aria-current={isCurrent(href) ? "true" : undefined}
-            class="hover:bg-muted aria-[current]:text-foreground text-muted-foreground rounded-md px-1.5 py-2 text-sm font-medium transition-colors md:px-4 md:text-base"
+            class="hover:bg-muted aria-[current]:text-foreground text-muted-foreground rounded-md px-1 py-2 text-sm font-medium transition-colors md:px-4 md:text-base"
           >
             {label}
           </a>
         ))
       }
     </nav>
-    <a
-      href="https://github.com/douglasshinzato"
-      class="bg-muted hover:bg-muted/80 hidden h-9 items-center gap-2 rounded-md border px-4 text-sm font-medium transition-colors md:inline-flex"
-    >
-      <Icon name="github" />
-      GitHub
-    </a>
+    <div class="flex items-center gap-2">
+      <a
+        href={otherHref}
+        lang={texts[other.lang].locale}
+        hreflang={texts[other.lang].locale}
+        aria-label={`${other.name} (${other.code})`}
+        class="hover:bg-muted inline-flex h-8 items-center rounded-md border px-2 text-sm font-medium transition-colors md:h-9 md:px-3"
+      >
+        {other.code}
+      </a>
+      <a
+        href="https://github.com/douglasshinzato"
+        class="bg-muted hover:bg-muted/80 hidden h-9 items-center gap-2 rounded-md border px-4 text-sm font-medium transition-colors md:inline-flex"
+      >
+        <Icon name="github" />
+        GitHub
+      </a>
+    </div>
   </div>
 </header>

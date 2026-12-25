@@ -1,4 +1,6 @@
 ---
+import { getLang, texts } from "@/i18n"
+
 interface Props {
   items: string[]
 }
@@ -6,6 +8,6 @@ interface Props {
 const { items } = Astro.props
 ---
 
-<ul class="flex flex-wrap gap-2" aria-label="Tecnologias">
+<ul class="flex flex-wrap gap-2" aria-label={texts[getLang(Astro.url)].technologies}>
   {items.map((item) => <li class="bg-muted rounded-md px-2.5 py-1 text-xs font-medium">{item}</li>)}
 </ul>

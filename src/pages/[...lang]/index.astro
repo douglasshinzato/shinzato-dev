@@ -2,7 +2,13 @@
 import ButtonLink from "@/components/ButtonLink.astro"
 import ProjectLinks from "@/components/ProjectLinks.astro"
 import StackList from "@/components/StackList.astro"
+import { langPaths, localizePath, texts } from "@/i18n"
 import Layout from "@/layouts/Layout.astro"
+
+export const getStaticPaths = () => langPaths
+
+const { lang } = Astro.props
+const t = texts[lang]
 
 const techs = [
   "TypeScript",
@@ -19,30 +25,27 @@ const techs = [
 ]
 ---
 
-<Layout
-  title="Douglas Shinzato | Desenvolvimento full stack"
-  description="Portfólio de Douglas Shinzato, desenvolvedor full stack com foco em back-end: TypeScript, Node.js, React e PostgreSQL."
->
+<Layout title={t.home.title} description={t.home.description}>
   <section class="my-20 md:my-28">
     <h1 class="max-w-3xl text-4xl leading-[1.08] font-semibold tracking-[-0.04em] text-balance lg:text-5xl lg:leading-[1.08]">
-      Olá! Eu sou Douglas, desenvolvedor full stack com foco em back-end
+      {t.home.heading}
     </h1>
     <p class="text-muted-foreground my-8 max-w-xl text-lg text-balance">
-      Desenvolvo sistemas web a partir da sua ideia, do planejamento à publicação.
+      {t.home.intro}
     </p>
     <div class="flex gap-2">
-      <ButtonLink href="/projects">Projetos</ButtonLink>
-      <ButtonLink href="/contact" variant="outline">Contato</ButtonLink>
+      <ButtonLink href={localizePath("/projects", lang)}>{t.nav.projects}</ButtonLink>
+      <ButtonLink href={localizePath("/contact", lang)} variant="outline">{t.nav.contact}</ButtonLink>
     </div>
   </section>
 
   <section>
-    <h2 class="mb-8 border-b pb-2 text-2xl font-semibold tracking-tight">Projetos</h2>
+    <h2 class="mb-8 border-b pb-2 text-2xl font-semibold tracking-tight">{t.nav.projects}</h2>
     <ProjectLinks />
   </section>
 
   <section class="mt-20">
-    <h2 class="mb-8 border-b pb-2 text-2xl font-semibold tracking-tight">Tecnologias</h2>
+    <h2 class="mb-8 border-b pb-2 text-2xl font-semibold tracking-tight">{t.technologies}</h2>
     <StackList items={techs} />
   </section>
 </Layout>

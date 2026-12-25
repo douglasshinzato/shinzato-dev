@@ -1,17 +1,20 @@
 ---
+import { getLang, localizePath, texts } from "@/i18n"
 import { getProjects } from "@/lib/projects"
 
-const projects = await getProjects()
+const lang = getLang(Astro.url)
+const t = texts[lang]
+const projects = await getProjects(lang)
 ---
 
 <ul class="-mt-8 divide-y border-b">
   {
     projects.map(({ id, data }) => (
       <li>
-        <a href={`/projects/${id}`} class="group grid gap-x-8 gap-y-2 py-6 md:grid-cols-[14rem_1fr]">
+        <a href={localizePath(`/projects/${id}`, lang)} class="group grid gap-x-8 gap-y-2 py-6 md:grid-cols-[14rem_1fr]">
           <div>
             <h3 class="text-lg font-semibold tracking-tight underline decoration-muted-foreground/50 underline-offset-4 transition-colors group-hover:decoration-foreground">{data.title}</h3>
-            <p class="text-muted-foreground text-sm">{data.status}</p>
+            <p class="text-muted-foreground text-sm">{t.status[data.status]}</p>
           </div>
           <p class="text-muted-foreground max-w-2xl">{data.summary}</p>
         </a>

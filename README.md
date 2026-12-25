@@ -35,7 +35,19 @@ coverAlt: Descrição da imagem de capa
 ## O problema
 ```
 
+3. Crie um `en.md` na mesma pasta, com `summary`, `coverAlt` e o texto em inglês. O resto vem do `index.md`. Sem esse arquivo, o build para com um aviso.
+
 O projeto aparece no início e na lista, na posição definida em `order`. A capa também vira a imagem de compartilhamento da página, então use uma com pelo menos 1200 x 630 pixels.
+
+## Idiomas
+
+O português fica na raiz (`/about`) e o inglês em `/en` (`/en/about`). As páginas são as mesmas, em `src/pages/[...lang]`, e o botão do menu troca de idioma sem sair da página.
+
+- Textos curtos: `src/i18n/pt.ts` e `src/i18n/en.ts`.
+- Página Sobre: `src/content/about/pt.md` e `en.md`.
+- Projetos: `index.md` (português) e `en.md` (inglês) na pasta de cada um.
+
+Ao mudar um texto em um idioma, mude no outro também.
 
 ## Estrutura
 
@@ -43,7 +55,8 @@ O projeto aparece no início e na lista, na posição definida em `order`. A cap
 public/            # ícone e imagem de compartilhamento padrão
 src/
 ├── components/    # partes das páginas
-├── content/       # projetos, em Markdown
+├── content/       # página Sobre e projetos, em Markdown
+├── i18n/          # textos em português e inglês
 ├── layouts/       # HTML comum e metadados
 ├── lib/           # contatos e consulta dos projetos
 ├── pages/         # rotas

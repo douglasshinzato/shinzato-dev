@@ -2,24 +2,25 @@
 import ButtonLink from "@/components/ButtonLink.astro"
 import Icon from "@/components/Icon.astro"
 import PageTitle from "@/components/PageTitle.astro"
+import { langPaths, texts } from "@/i18n"
 import Layout from "@/layouts/Layout.astro"
 import { contacts } from "@/lib/contacts"
+
+export const getStaticPaths = () => langPaths
+
+const { lang } = Astro.props
+const t = texts[lang]
 ---
 
-<Layout
-  title="Contato | Douglas Shinzato"
-  description="Fale com Douglas Shinzato por e-mail, WhatsApp, LinkedIn ou GitHub."
->
-  <PageTitle>Entre em contato</PageTitle>
+<Layout title={t.contact.title} description={t.contact.description}>
+  <PageTitle>{t.contact.heading}</PageTitle>
   <div class="mx-auto flex max-w-xl flex-col gap-4 bg-card rounded-xl border p-6">
-    <p class="text-muted-foreground mb-2">
-      Tem alguma ideia ou uma vaga em aberto? Entre em contato, vou gostar de conversar.
-    </p>
+    <p class="text-muted-foreground mb-2">{t.contact.intro}</p>
     {
       contacts.map(({ icon, label, href }, index) => (
         <ButtonLink href={href} variant={index === 0 ? "primary" : "outline"}>
           <Icon name={icon} />
-          {label}
+          {icon === "email" ? t.email : label}
         </ButtonLink>
       ))
     }

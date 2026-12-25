@@ -1,0 +1,19 @@
+---
+import PageTitle from "@/components/PageTitle.astro"
+import { Content as AboutEn } from "@/content/about/en.md"
+import { Content as AboutPt } from "@/content/about/pt.md"
+import { langPaths, texts } from "@/i18n"
+import Layout from "@/layouts/Layout.astro"
+
+export const getStaticPaths = () => langPaths
+
+const { lang } = Astro.props
+const t = texts[lang]
+---
+
+<Layout title={t.about.title} description={t.about.description}>
+  <PageTitle>{t.about.heading}</PageTitle>
+  <div class="prose">
+    {lang === "en" ? <AboutEn /> : <AboutPt />}
+  </div>
+</Layout>
